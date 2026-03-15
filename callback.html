@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Callback</title>
+</head>
+<body>
+  <h2>Processing login...</h2>
+
+  <script type="module">
+    import { OktaAuth } from 'https://cdn.jsdelivr.net/npm/@okta/okta-auth-js/+esm';
+
+    const oktaAuth = new OktaAuth({
+      issuer: 'https://integrator-3863631.okta.com/oauth2/default',
+      clientId: '0oa110oicxdNrfDf2698',
+      redirectUri: 'http://localhost:3000/callback.html',
+      scopes: ['openid', 'profile', 'email'],
+      pkce: true
+    });
+
+    async function handleLogin() {
+      try {
+        const tokens = await oktaAuth.token.parseFromUrl();
+
+        console.log("TOKENS:", tokens);
+
+        document.body.innerHTML =
+          "<h2>Welcome to Interaction Code Flow Testing. You are logged in.</h2>";
+
+      } catch (err) {
+        console.error("CALLBACK ERROR:", err);
+      }
+    }
+
+    handleLogin();
+  </script>
+</body>
+</html>

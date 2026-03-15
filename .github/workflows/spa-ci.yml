@@ -1,0 +1,38 @@
+name: SPA CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Verify project files
+        run: |
+          ls -l
+          test -f index.html
+          test -f app.js
+          test -f callback.html
+
+      - name: Create deploy package
+        run: zip -r okta-interaction-code-spa.zip .
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: spa-package
+          path: okta-interaction-code-spa.zip
